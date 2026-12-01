@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trafalgar Property - Manajemen Job, Gaji & Order</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen p-3 sm:p-6">
+
+    <!-- Container Utama -->
+    <div class="max-w-5xl mx-auto">
+        
+        <!-- Header -->
+        <header class="text-center mb-5">
+            <h1 class="text-2xl sm:text-3xl font-bold text-blue-700 tracking-tight">Trafalgar Property</h1>
+            <p class="text-slate-500 text-sm mt-1">Format Generator & Handler Slot Tracker</p>
+        </header>
+
+        <!-- ==================== HALAMAN UTAMA: DETAIL JOB (GENERATOR) ==================== -->
+        <div id="page-detail-job" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            
+            <!-- Kolom Kiri: Form Input -->
+            <section class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6">
+                
+                <!-- Kotak Tempel Otomatis -->
+                <div class="mb-5 bg-blue-50/80 border border-blue-200 rounded-xl p-3.5">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label for="quickInput" class="text-xs font-bold text-blue-800">
+                            ⚡ Tempel Format Order / Daftar Nama Handler
+                        </label>
+                        <button type="button" onclick="document.getElementById('quickInput').value=''"
+                            class="text-[11px] font-semibold text-slate-500 hover:text-slate-700">
+                            Bersihkan
+                        </button>
+                    </div>
+                    <textarea id="quickInput" rows="3" oninput="applyQuickInput()"
+                        placeholder="Tempel format pemesanan buyer atau list handler (contoh: S1: AROON - 300 LPM)..."
+                        class="w-full p-2.5 text-xs bg-white border border-blue-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    <p id="quickStatus" class="hidden text-[11px] font-semibold text-emerald-700 mt-1.5"></p>
+                </div>
+
+                <!-- Baris Paling Atas: Jumlah LPM/LPFP & Nama Job -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Jumlah LPM/LPFP</label>
+                        <input type="text" id="totalLpm" placeholder="Contoh: 1000 LPM" oninput="generateFormat()"
+                            class="w-full px-3 py-2 text-sm font-semibold border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Job / List</label>
+                        <input type="text" id="jobName" placeholder="Contoh: GCT STARLIT HARMONY" oninput="generateFormat()"
+                            class="w-full px-3 py-2 text-sm font-semibold border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <!-- Sebar Hari & Sebar Sesi -->
+                <div class="grid grid-cols-2 gap-3 mb-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Sebar Hari (Maks. 7)</label>
+                        <input type="text" id="sebarHari" placeholder="Contoh: 7 HARI" oninput="syncDaysFromSebarHari()"
+                            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Sebar Sesi</label>
+                        <input type="text" id="sebarSesi" placeholder="Contoh: 3X" oninput="generateFormat()"
+                            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <!-- Jenis Screenshot & Inrush -->
+                <div class="grid grid-cols-2 gap-3 mb-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Screenshot</label>
+                        <select id="screenshot" onchange="generateFormat()"
+                            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="PANJANG">PANJANG</option>
+                            <option value="PENDEK">PENDEK</option>
+                            <option value="RECORD">RECORD</option>
+                            <option value="TANPA SS">TANPA SS</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Inrush</label>
+                        <select id="inrush" onchange="generateFormat()"
+                            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="TIDAK">TIDAK</option>
+                            <option value="YA">YA</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Fee++ -->
+                <div class="mb-3">
+                    <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+                        <label class="text-xs font-semibold text-slate-600">Fee Tambahan (Fee++)</label>
+                        <div class="flex flex-wrap gap-1">
+                            <button type="button" onclick="appendFee('FOTO')" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-slate-700">+FOTO</button>
+                            <button type="button" onclick="appendFee('VIDEO')" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-slate-700">+VIDEO</button>
+                            <button type="button" onclick="appendFee('1821+')" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-slate-700">+1821+</button>
+                            <button type="button" onclick="appendFee('STORE')" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-slate-700">+STORE</button>
+                        </div>
+                    </div>
+                    <input type="text" id="feePlus" value="NO" oninput="generateFormat()"
+                        class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <!-- Date & Nomor Belakang (Nomor WA Lengkap) -->
+                <div class="grid grid-cols-2 gap-3 mb-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal (Date)</label>
+                        <input type="text" id="jobDate" placeholder="Contoh: 1 DESEMBER 2026" oninput="generateFormat()"
+                            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Nomor Belakang (WA)</label>
+                        <input type="text" id="nomorBelakang" placeholder="Contoh: 085869346526" oninput="generateFormat()"
+                            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <!-- Waktu Mulai -->
+                <div class="mb-4">
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Waktu Mulai</label>
+                    <input type="text" id="mulai" placeholder="Contoh: HARI INI" oninput="generateFormat()"
+                        class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <hr class="border-slate-200 my-4">
+
+                <!-- Jadwal & Daftar Handler -->
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-base font-bold text-blue-700">Jadwal Hari & Nama Handler</h2>
+                    <button type="button" onclick="addDay()"
+                        class="text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-700 px-3 py-1.5 rounded-xl border border-blue-200 transition">
+                        + Tambah Day
+                    </button>
+                </div>
+
+                <div id="daysContainer" class="space-y-3"></div>
+            </section>
+
+            <!-- Kolom Kanan: Live Preview & Salin -->
+            <section class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 lg:sticky lg:top-6">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-base font-bold text-blue-700">Hasil Format Siap Kirim</h2>
+                    <button type="button" onclick="copyText()"
+                        class="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs sm:text-sm px-4 py-2 rounded-xl shadow-sm transition active:scale-95">
+                        📋 Salin Format
+                    </button>
+                </div>
+
+                <div id="copyToast" class="hidden mb-3 px-3 py-2 bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold rounded-xl text-center">
+                    ✓ Format berhasil disalin ke clipboard!
+                </div>
+
+                <textarea id="outputPreview" rows="20"
+                    class="w-full p-3.5 text-xs sm:text-sm font-mono-code bg-slate-50 border border-slate-300 rounded-xl leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+
+                <p class="text-[11px] text-slate-400 mt-2 text-center">
+                    Tips: Klik kolom Preview jika ingin mengedit teks hasil akhir secara manual sebelum disalin.
+                </p>
+            </section>
+
+        </div>
+
+    </div>
+
+    <script>
+        // State utama jadwal hari & sesi
+        let daysData = [
+            {
+                sessions: [
+                    { label: "S1", name: "", lpm: "", time: "00.00-00.00" }
+                ]
+            }
+        ];
+
+        // Menambah opsi Fee++ ke kolom input
+        function appendFee(val) {
+            const input = document.getElementById("feePlus");
+            let current = input.value.trim();
+            if (!current || current.toUpperCase() === "NO") {
+                input.value = val;
+            } else if (!current.toUpperCase().includes(val)) {
+                input.value = current + "/" + val;
+            }
+            generateFormat();
+        }
+
+        // Menentukan satuan LPM atau LPFP berdasarkan input
+        function formatAmountWithUnit(rawValue, fallbackUnit = "LPM") {
+            const clean = (rawValue || "").trim();
+            if (!clean) return "";
+            const upper = clean.toUpperCase();
+            if (upper.includes("LPFP")) {
+                const num = clean.replace(/lpfp/gi, "").trim();
+                return num ? `${num} LPFP` : "LPFP";
+            }
+            if (upper.includes("LPM")) {
+                const num = clean.replace(/lpm/gi, "").trim();
+                return num ? `${num} LPM` : "LPM";
+            }
+            return `${clean} ${fallbackUnit}`;
+        }
+
+        // Render daftar hari & sesi ke tampilan form
+        function renderDays() {
+            const container = document.getElementById("daysContainer");
+            if (!container) return;
+            container.innerHTML = "";
+
+            daysData.forEach((day, dayIndex) => {
+                const dayNum = String(dayIndex + 1).padStart(2, "0");
+                const dayBox = document.createElement("div");
+                dayBox.className = "bg-slate-50 border border-slate-200 rounded-xl p-3";
+
+                let sessionsHTML = "";
+                day.sessions.forEach((ses, sesIndex) => {
+                    sessionsHTML += `
+                        <div class="grid grid-cols-12 gap-1.5 items-center mb-2">
+                            <input type="text" value="${ses.label}" placeholder="S1"
+                                oninput="updateSession(${dayIndex}, ${sesIndex}, 'label', this.value)"
+                                class="col-span-2 px-2 py-1.5 text-xs font-bold text-center border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <input type="text" value="${ses.name}" placeholder="Nama Handler"
+                                oninput="updateSession(${dayIndex}, ${sesIndex}, 'name', this.value)"
+                                class="col-span-4 px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <input type="text" value="${ses.lpm}" placeholder="200 LPM"
+                                oninput="updateSession(${dayIndex}, ${sesIndex}, 'lpm', this.value)"
+                                class="col-span-3 px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <input type="text" value="${ses.time}" placeholder="09.00-22.00"
+                                oninput="updateSession(${dayIndex}, ${sesIndex}, 'time', this.value)"
+                                class="col-span-2 px-2 py-1.5 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <button type="button" onclick="removeSession(${dayIndex}, ${sesIndex})"
+                                class="col-span-1 py-1.5 text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition">
+                                ✕
+                            </button>
+                        </div>
+                    `;
+                });
+
+                dayBox.innerHTML = `
+                    <div class="flex items-center justify-between mb-2.5">
+                        <span class="text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-1 rounded-lg">[DAY ${dayNum}]</span>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="addSession(${dayIndex})"
+                                class="text-[11px] font-semibold bg-white hover:bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg border border-slate-300 transition">
+                                + Sesi
+                            </button>
+                            ${daysData.length > 1 ? `
+                                <button type="button" onclick="removeDay(${dayIndex})"
+                                    class="text-[11px] font-semibold bg-red-50 hover:bg-red-100 text-red-600 px-2.5 py-1 rounded-lg transition">
+                                    Hapus Day
+                                </button>
+                            ` : ""}
+                        </div>
+                    </div>
+                    ${sessionsHTML}
+                `;
+                container.appendChild(dayBox);
+            });
+
+            generateFormat();
+        }
+
+        // Tambah hari (maksimal 7 hari)
+        function addDay() {
+            if (daysData.length >= 7) return;
+            const templateSessions = daysData[0]
+                ? daysData[0].sessions.map(s => ({ ...s }))
+                : [{ label: "S1", name: "", lpm: "", time: "00.00-00.00" }];
+            daysData.push({ sessions: templateSessions });
+            renderDays();
+        }
+
+        // Hapus hari tertentu
+        function removeDay(dayIndex) {
+            daysData.splice(dayIndex, 1);
+            renderDays();
+        }
+
+        // Tambah baris sesi di dalam suatu hari
+        function addSession(dayIndex) {
+            const nextNum = daysData[dayIndex].sessions.length + 1;
+            daysData[dayIndex].sessions.push({
+                label: `S${nextNum}`,
+                name: "",
+                lpm: "",
+                time: "00.00-00.00"
+            });
+            renderDays();
+        }
+
+        // Hapus baris sesi
+        function removeSession(dayIndex, sesIndex) {
+            if (daysData[dayIndex].sessions.length <= 1) {
+                daysData[dayIndex].sessions[0] = { label: "S1", name: "", lpm: "", time: "00.00-00.00" };
+            } else {
+                daysData[dayIndex].sessions.splice(sesIndex, 1);
+            }
+            renderDays();
+        }
+
+        // Update nilai kolom sesi
+        function updateSession(dayIndex, sesIndex, field, value) {
+            daysData[dayIndex].sessions[sesIndex][field] = value;
+            generateFormat();
+        }
+
+        // Sinkronkan jumlah blok [DAY] dari kolom Sebar Hari (maksimal 7)
+        function syncDaysFromSebarHari() {
+            const raw = document.getElementById("sebarHari").value;
+            const match = raw.match(/(\d+)/);
+            if (match) {
+                let targetDays = parseInt(match[1], 10);
+                if (targetDays < 1) targetDays = 1;
+                if (targetDays > 7) targetDays = 7;
+
+                const baseSessions = daysData[0]
+                    ? daysData[0].sessions
+                    : [{ label: "S1", name: "", lpm: "", time: "00.00-00.00" }];
+
+                while (daysData.length < targetDays) {
+                    daysData.push({
+                        sessions: baseSessions.map(s => ({ ...s }))
+                    });
+                }
+                while (daysData.length > targetDays) {
+                    daysData.pop();
+                }
+                renderDays();
+            } else {
+                generateFormat();
+            }
+        }
+
+        // Parsing otomatis dari kotak Tempel Format Order / Daftar Nama Handler
+        function applyQuickInput() {
+            const rawText = document.getElementById("quickInput").value;
+            if (!rawText.trim()) return;
+
+            const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            let defaultUnit = /LPFP/i.test(rawText) && !/LPM/i.test(rawText) ? "LPFP" : "LPM";
+
+            // 1. Deteksi Jumlah & Nama Job
+            const headerBracketMatch = rawText.match(/\*?\[([^\]]+?)\s*-\s*(\d+\s*(?:LPM|LPFP)?)\]\*?/i);
+            if (headerBracketMatch) {
+                document.getElementById("jobName").value = headerBracketMatch[1].trim().toUpperCase();
+                document.getElementById("totalLpm").value = formatAmountWithUnit(headerBracketMatch[2], defaultUnit);
+            } else {
+                const mesenMatch = rawText.match(/!mesen\.?\s*(\d+)\s*[^\w\n]*\s*(lpm|lpfp)/i);
+                if (mesenMatch) {
+                    defaultUnit = mesenMatch[2].toUpperCase();
+                    document.getElementById("totalLpm").value = `${mesenMatch[1]} ${defaultUnit}`;
+                }
+            }
+
+            // 2. Deteksi field detail format order
+            lines.forEach(line => {
+                const cleanLine = line.replace(/^[\.\sᚖ⃘›>*-]+/, "").trim();
+
+                if (/^nama\s*list\s*:/i.test(cleanLine)) {
+                    document.getElementById("jobName").value = cleanLine.split(":")[1].trim().toUpperCase();
+                } else if (/^nomor\s*(wa|belakang)\s*[:›]/i.test(cleanLine)) {
+                    const val = cleanLine.split(/[:›]/)[1].trim();
+                    document.getElementById("nomorBelakang").value = val;
+                } else if (/^sebar\s*hari\s*[:›]/i.test(cleanLine)) {
+                    const val = cleanLine.split(/[:›]/)[1].trim().toUpperCase();
+                    document.getElementById("sebarHari").value = val;
+                } else if (/^sebar\s*sesi\s*[:›]/i.test(cleanLine)) {
+                    const val = cleanLine.split(/[:›]/)[1].trim().toUpperCase();
+                    document.getElementById("sebarSesi").value = val;
+                } else if (/^(jenis\s*ss|tipe\s*ss|screenshot)\s*[:›]/i.test(cleanLine)) {
+                    const val = cleanLine.split(/[:›]/)[1].trim().toUpperCase();
+                    const ssSelect = document.getElementById("screenshot");
+                    if (val.includes("PANJANG") || val.includes("LONG")) ssSelect.value = "PANJANG";
+                    else if (val.includes("PENDEK") || val.includes("SHORT")) ssSelect.value = "PENDEK";
+                    else if (val.includes("RECORD")) ssSelect.value = "RECORD";
+                    else if (val.includes("NO") || val.includes("TANPA")) ssSelect.value = "TANPA SS";
+                } else if (/^(tipe\s*waktu|inrush)\s*[:›]/i.test(cleanLine)) {
+                    const val = cleanLine.split(/[:›]/)[1].trim().toUpperCase();
+                    const inrushSelect = document.getElementById("inrush");
+                    if (val.includes("INRUSH") || val.includes("YA") || val.includes("YES")) inrushSelect.value = "YA";
+                    else inrushSelect.value = "TIDAK";
+                } else if (/^(fee\s*tambahan|fee\+\+)\s*[:›]/i.test(cleanLine)) {
+                    const val = cleanLine.split(/[:›]/)[1].trim().toUpperCase();
+                    document.getElementById("feePlus").value = val;
+                } else if (/^(tanggal|date)\s*[:›]/i.test(cleanLine)) {
+                    const val = cleanLine.split(/[:›]/)[1].trim().toUpperCase();
+                    document.getElementById("jobDate").value = val;
+                } else if (/^(waktu\s*mulai|mulai)\s*[:›]/i.test(cleanLine)) {
+                    const val = cleanLine.split(/[:›]/)[1].trim().toUpperCase();
+                    document.getElementById("mulai").value = val;
+                }
+            });
+
+            // 3. Parsing blok [DAY 01] .. [DAY 07] dan daftar sesi/handler
+            const dayBlockRegex = /\[DAY\s*(\d+)\]/i;
+            let hasExplicitDays = dayBlockRegex.test(rawText);
+            let parsedDaysMap = {};
+            let currentDayNum = 1;
+            let sessionTimesMap = {};
+
+            // Ambil referensi jam dari format "> sesi 1 › 09.00 - 12.00"
+            lines.forEach(line => {
+                const timeOnlyMatch = line.match(/^>?\s*sesi\s*(\d+)\s*[›:>]\s*([\d.:]+\s*-\s*[\d.:]+.*)$/i);
+                if (timeOnlyMatch) {
+                    sessionTimesMap[`S${timeOnlyMatch[1]}`] = timeOnlyMatch[2].trim();
+                }
+            });
+
+            lines.forEach(line => {
+                const dayMatch = line.match(dayBlockRegex);
+                if (dayMatch) {
+                    currentDayNum = Math.min(7, Math.max(1, parseInt(dayMatch[1], 10)));
+                    if (!parsedDaysMap[currentDayNum]) parsedDaysMap[currentDayNum] = [];
+                    return;
+                }
+
+                // Pola A: "> S1: NADA - 500 LPM - 09.00-22.00✅" atau "S1: AROON - 300"
+                const fullSessionMatch = line.match(/^>?\s*(S\d+)\s*:\s*([^-–\n]+?)\s*[-–]\s*(\d+\s*(?:LPM|LPFP)?)(?:\s*[-–]\s*(.+))?$/i);
+                if (fullSessionMatch) {
+                    if (!parsedDaysMap[currentDayNum]) parsedDaysMap[currentDayNum] = [];
+                    const lbl = fullSessionMatch[1].toUpperCase();
+                    const hName = fullSessionMatch[2].trim().toUpperCase();
+                    const hAmt = formatAmountWithUnit(fullSessionMatch[3], defaultUnit);
+                    const hTime = (fullSessionMatch[4] || sessionTimesMap[lbl] || "00.00-00.00").trim();
+                    parsedDaysMap[currentDayNum].push({ label: lbl, name: hName, lpm: hAmt, time: hTime });
+                    return;
+                }
+
+                // Pola B: "> sesi 1 › hades 200 lpm"
+                const sesiBuyerMatch = line.match(/^>?\s*sesi\s*(\d+)\s*[›:>]\s*([a-zA-Z0-9_.\s]+?)\s+(\d+\s*(?:LPM|LPFP)?)$/i);
+                if (sesiBuyerMatch) {
+                    if (!parsedDaysMap[currentDayNum]) parsedDaysMap[currentDayNum] = [];
+                    const lbl = `S${sesiBuyerMatch[1]}`;
+                    const hName = sesiBuyerMatch[2].trim().toUpperCase();
+                    const hAmt = formatAmountWithUnit(sesiBuyerMatch[3], defaultUnit);
+                    const hTime = sessionTimesMap[lbl] || "00.00-00.00";
+                    parsedDaysMap[currentDayNum].push({ label: lbl, name: hName, lpm: hAmt, time: hTime });
+                    return;
+                }
+
+                // Pola C: Baris sederhana "AROON - 300" atau "AROON 300 LPM"
+                if (!line.includes(":") && !line.startsWith(".") && !line.startsWith("[") && !line.startsWith("!") && !line.startsWith("₍")) {
+                    const simpleParts = line.split(/,|\//);
+                    simpleParts.forEach(part => {
+                        const simpleMatch = part.trim().match(/^([a-zA-Z][a-zA-Z0-9_.\s]{1,20}?)\s*[-–=]?\s*(\d+\s*(?:LPM|LPFP)?)$/i);
+                        if (simpleMatch) {
+                            if (!parsedDaysMap[currentDayNum]) parsedDaysMap[currentDayNum] = [];
+                            const hName = simpleMatch[1].trim().toUpperCase();
+                            const hAmt = formatAmountWithUnit(simpleMatch[2], defaultUnit);
+                            parsedDaysMap[currentDayNum].push({ label: "S1", name: hName, lpm: hAmt, time: "00.00-00.00" });
+                        }
+                    });
+                }
+            });
+
+            const dayKeys = Object.keys(parsedDaysMap).map(Number).sort((a, b) => a - b);
+
+            if (dayKeys.length > 0) {
+                const sebarHariVal = document.getElementById("sebarHari").value;
+                const sebarHariMatch = sebarHariVal.match(/(\d+)/);
+                let targetDayCount = hasExplicitDays
+                    ? Math.max(...dayKeys)
+                    : (sebarHariMatch ? Math.min(7, Math.max(1, parseInt(sebarHariMatch[1], 10))) : 1);
+
+                if (hasExplicitDays && targetDayCount > 1) {
+                    document.getElementById("sebarHari").value = `${targetDayCount} HARI`;
+                }
+
+                const newDays = [];
+                for (let d = 1; d <= targetDayCount; d++) {
+                    const sourceList = parsedDaysMap[d] || parsedDaysMap[1];
+                    newDays.push({
+                        sessions: sourceList.map(item => ({ ...item }))
+                    });
+                }
+                daysData = newDays;
+            } else {
+                syncDaysFromSebarHari();
+                return;
+            }
+
+            const statusEl = document.getElementById("quickStatus");
+            if (statusEl) {
+                statusEl.textContent = "✓ Detail format & jadwal handler berhasil dimasukkan!";
+                statusEl.classList.remove("hidden");
+            }
+
+            renderDays();
+        }
+
+        // Generate format akhir di panel Preview sebelah kanan
+        function generateFormat() {
+            const outputEl = document.getElementById("outputPreview");
+            if (!outputEl) return;
+
+            const jobName = document.getElementById("jobName").value.trim() || "JOB NAME";
+            const rawTotal = document.getElementById("totalLpm").value.trim();
+            const totalFormatted = rawTotal ? formatAmountWithUnit(rawTotal, "LPM") : "00 LPM/LPFP";
+
+            const sebarHari = document.getElementById("sebarHari").value.trim();
+            const sebarSesi = document.getElementById("sebarSesi").value.trim();
+            const screenshot = document.getElementById("screenshot").value;
+            const inrush = document.getElementById("inrush").value;
+            const feePlus = document.getElementById("feePlus").value.trim();
+            const jobDate = document.getElementById("jobDate").value.trim();
+            const nomorBelakang = document.getElementById("nomorBelakang").value.trim();
+            const mulai = document.getElementById("mulai").value.trim();
+
+            let text = `*[${jobName} - ${totalFormatted}]*\n`;
+            text += `.ᚖ⃘ᚖ SEBAR HARI › ${sebarHari}\n`;
+            text += `.ᚖ⃘ᚖ SEBAR SESI › ${sebarSesi}\n`;
+            text += `.ᚖ⃘ᚖ SCREENSHOT › ${screenshot}\n`;
+            text += `.ᚖ⃘ᚖ INRUSH › ${inrush}\n`;
+            text += `.ᚖ⃘ᚖ FEE++ › ${feePlus}\n`;
+            text += `.ᚖ⃘ᚖ DATE › ${jobDate}\n`;
+            text += `.ᚖ⃘ᚖ NOMOR BELAKANG › ${nomorBelakang}\n`;
+            text += `> MULAI: ${mulai}\n`;
+
+            daysData.forEach((day, dayIndex) => {
+                const dayNum = String(dayIndex + 1).padStart(2, "0");
+                text += `\n[DAY ${dayNum}]\n`;
+                day.sessions.forEach((ses, sesIndex) => {
+                    const labelVal = ses.label.trim() || `S${sesIndex + 1}`;
+                    const nameVal = ses.name.trim() || "NAME";
+                    const lpmVal = ses.lpm.trim()
+                        ? formatAmountWithUnit(ses.lpm, "LPM")
+                        : ".. LPM/LPFP";
+                    const timeVal = ses.time.trim() || "00.00-00.00";
+                    text += `> ${labelVal}: ${nameVal} - ${lpmVal} - ${timeVal}\n`;
+                });
+            });
+
+            text += `\n\`©®trafalgar_property\``;
+
+            outputEl.value = text;
+        }
+
+        // Salin format ke clipboard menggunakan execCommand agar aman di semua iframe
+        function copyText() {
+            const output = document.getElementById("outputPreview");
+            output.select();
+            output.setSelectionRange(0, 99999);
+            document.execCommand("copy");
+
+            const toast = document.getElementById("copyToast");
+            toast.classList.remove("hidden");
+            setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 2500);
+        }
+
+        // Jalankan saat halaman selesai dimuat
+        window.addEventListener("DOMContentLoaded", () => {
+            renderDays();
+        });
+    </script>
+</body>
+</html>
