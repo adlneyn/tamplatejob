@@ -11,84 +11,84 @@
         .font-mono-code { font-family: 'JetBrains Mono', monospace; }
     </style>
 </head>
-<body class="bg-slate-100 text-slate-800 min-h-screen p-3 sm:p-6">
+<body class="bg-[#081226] text-slate-100 min-h-screen p-3 sm:p-6">
 
     <!-- Container Utama -->
     <div class="max-w-5xl mx-auto">
         
         <!-- Header -->
         <header class="text-center mb-5">
-            <h1 class="text-2xl sm:text-3xl font-bold text-blue-700 tracking-tight">Trafalgar Property</h1>
-            <p class="text-slate-500 text-sm mt-1">Format Generator & Handler Slot Tracker</p>
+            <h1 class="text-2xl sm:text-3xl font-bold text-sky-400 tracking-tight">Trafalgar Property</h1>
+            <p class="text-slate-400 text-sm mt-1">Format Generator & Handler Slot Tracker</p>
         </header>
 
         <!-- ==================== HALAMAN UTAMA: DETAIL JOB (GENERATOR) ==================== -->
         <div id="page-detail-job" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             
             <!-- Kolom Kiri: Form Input -->
-            <section class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6">
+            <section class="lg:col-span-7 bg-[#0f1f3d] rounded-2xl shadow-lg border border-blue-900/60 p-4 sm:p-6">
                 
                 <!-- Kotak Tempel Otomatis -->
-                <div class="mb-5 bg-blue-50/80 border border-blue-200 rounded-xl p-3.5">
+                <div class="mb-5 bg-[#132952] border border-blue-800/80 rounded-xl p-3.5">
                     <div class="flex items-center justify-between mb-1.5">
-                        <label for="quickInput" class="text-xs font-bold text-blue-800">
+                        <label for="quickInput" class="text-xs font-bold text-sky-300">
                             ⚡ Tempel Format Order / Daftar Nama Handler
                         </label>
-                        <button type="button" onclick="document.getElementById('quickInput').value=''"
-                            class="text-[11px] font-semibold text-slate-500 hover:text-slate-700">
+                        <button type="button" onclick="clearQuickInput()"
+                            class="text-[11px] font-semibold text-slate-400 hover:text-sky-300">
                             Bersihkan
                         </button>
                     </div>
                     <textarea id="quickInput" rows="3" oninput="applyQuickInput()"
-                        placeholder="Tempel format pemesanan buyer atau list handler (contoh: S1: AROON - 300 LPM)..."
-                        class="w-full p-2.5 text-xs bg-white border border-blue-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-                    <p id="quickStatus" class="hidden text-[11px] font-semibold text-emerald-700 mt-1.5"></p>
+                        placeholder="Tempel format order (otomatis deteksi sesi & jam seperti: Sesi 1: 09.00-12.00, Sesi 2: 13.00-17.00, dll)..."
+                        class="w-full p-2.5 text-xs bg-[#09152b] text-slate-100 placeholder-slate-500 border border-blue-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+                    <p id="quickStatus" class="hidden text-[11px] font-semibold text-emerald-400 mt-1.5"></p>
                 </div>
 
                 <!-- Baris Paling Atas: Jumlah LPM/LPFP & Nama Job -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Jumlah LPM/LPFP</label>
+                        <label class="block text-xs font-semibold text-blue-200 mb-1">Jumlah LPM/LPFP</label>
                         <input type="text" id="totalLpm" placeholder="Contoh: 1000 LPM" oninput="generateFormat()"
-                            class="w-full px-3 py-2 text-sm font-semibold border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            class="w-full px-3 py-2 text-sm font-semibold bg-[#0a1730] text-white placeholder-slate-500 border border-blue-800/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500">
                     </div>
                     <div class="sm:col-span-2">
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Job / List</label>
+                        <label class="block text-xs font-semibold text-blue-200 mb-1">Nama Job / List</label>
                         <input type="text" id="jobName" placeholder="Contoh: GCT STARLIT HARMONY" oninput="generateFormat()"
-                            class="w-full px-3 py-2 text-sm font-semibold border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            class="w-full px-3 py-2 text-sm font-semibold bg-[#0a1730] text-white placeholder-slate-500 border border-blue-800/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500">
                     </div>
                 </div>
 
                 <!-- Sebar Hari & Sebar Sesi -->
                 <div class="grid grid-cols-2 gap-3 mb-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Sebar Hari (Maks. 7)</label>
+                        <label class="block text-xs font-semibold text-blue-200 mb-1">Sebar Hari (Maks. 7)</label>
                         <input type="text" id="sebarHari" placeholder="Contoh: 7 HARI" oninput="syncDaysFromSebarHari()"
-                            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            class="w-full px-3 py-2 text-sm bg-[#0a1730] text-white placeholder-slate-500 border border-blue-800/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Sebar Sesi</label>
-                        <input type="text" id="sebarSesi" placeholder="Contoh: 3X" oninput="generateFormat()"
-                            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <label class="block text-xs font-semibold text-blue-200 mb-1">Sebar Sesi (Otomatis Buat Sesi)</label>
+                        <input type="text" id="sebarSesi" placeholder="Contoh: 3X" oninput="syncSessionsFromSebarSesi()"
+                            class="w-full px-3 py-2 text-sm bg-[#0a1730] text-white placeholder-slate-500 border border-blue-800/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500">
                     </div>
                 </div>
 
                 <!-- Jenis Screenshot & Inrush -->
                 <div class="grid grid-cols-2 gap-3 mb-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Screenshot</label>
+                        <label class="block text-xs font-semibold text-blue-200 mb-1">Screenshot</label>
                         <select id="screenshot" onchange="generateFormat()"
-                            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            class="w-full px-3 py-2 text-sm bg-[#0a1730] text-white border border-blue-800/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500">
                             <option value="PANJANG">PANJANG</option>
                             <option value="PENDEK">PENDEK</option>
-                            <option value="RECORD">RECORD</option>
+                            <option value="RECORD (100P)">RECORD (100P)</option>
                             <option value="TANPA SS">TANPA SS</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Inrush</label>
+                        <label class="block text-xs font-semibold text-blue-200 mb-1">Inrush</label>
                         <select id="inrush" onchange="generateFormat()"
-                            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            class="w-full px-3 py-2 text-sm bg-[#0a1730] text-white border border-blue-800/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500">
                             <option value="TIDAK">TIDAK</option>
                             <option value="YA">YA</option>
                         </select>
@@ -98,69 +98,78 @@
                 <!-- Fee++ -->
                 <div class="mb-3">
                     <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
-                        <label class="text-xs font-semibold text-slate-600">Fee Tambahan (Fee++)</label>
+                        <label class="text-xs font-semibold text-blue-200">Fee Tambahan (Fee++)</label>
                         <div class="flex flex-wrap gap-1">
-                            <button type="button" onclick="appendFee('FOTO')" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-slate-700">+FOTO</button>
-                            <button type="button" onclick="appendFee('VIDEO')" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-slate-700">+VIDEO</button>
-                            <button type="button" onclick="appendFee('1821+')" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-slate-700">+1821+</button>
-                            <button type="button" onclick="appendFee('STORE')" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-slate-700">+STORE</button>
+                            <button type="button" onclick="appendFee('FOTO')" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-950 hover:bg-blue-800 text-sky-300 border border-blue-800/70 transition">+FOTO</button>
+                            <button type="button" onclick="appendFee('VIDEO')" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-950 hover:bg-blue-800 text-sky-300 border border-blue-800/70 transition">+VIDEO</button>
+                            <button type="button" onclick="appendFee('1821+')" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-950 hover:bg-blue-800 text-sky-300 border border-blue-800/70 transition">+1821+</button>
+                            <button type="button" onclick="appendFee('STORE')" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-950 hover:bg-blue-800 text-sky-300 border border-blue-800/70 transition">+STORE</button>
                         </div>
                     </div>
                     <input type="text" id="feePlus" value="NO" oninput="generateFormat()"
-                        class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        class="w-full px-3 py-2 text-sm bg-[#0a1730] text-white placeholder-slate-500 border border-blue-800/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500">
                 </div>
 
                 <!-- Date & Nomor Belakang (Nomor WA Lengkap) -->
                 <div class="grid grid-cols-2 gap-3 mb-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal (Date)</label>
+                        <label class="block text-xs font-semibold text-blue-200 mb-1">Tanggal (Date)</label>
                         <input type="text" id="jobDate" placeholder="Contoh: 1 DESEMBER 2026" oninput="generateFormat()"
-                            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            class="w-full px-3 py-2 text-sm bg-[#0a1730] text-white placeholder-slate-500 border border-blue-800/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Nomor Belakang (WA)</label>
-                        <input type="text" id="nomorBelakang" placeholder="Contoh: 085869346526" oninput="generateFormat()"
-                            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <label class="block text-xs font-semibold text-blue-200 mb-1">Nomor Belakang (WA)</label>
+                        <input type="text" id="nomorBelakang" placeholder="Contoh: 6285167971251 / 1251" oninput="generateFormat()"
+                            class="w-full px-3 py-2 text-sm bg-[#0a1730] text-white placeholder-slate-500 border border-blue-800/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500">
                     </div>
                 </div>
 
                 <!-- Waktu Mulai -->
                 <div class="mb-4">
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Waktu Mulai</label>
+                    <label class="block text-xs font-semibold text-blue-200 mb-1">Waktu Mulai</label>
                     <input type="text" id="mulai" placeholder="Contoh: HARI INI" oninput="generateFormat()"
-                        class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        class="w-full px-3 py-2 text-sm bg-[#0a1730] text-white placeholder-slate-500 border border-blue-800/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500">
                 </div>
 
-                <hr class="border-slate-200 my-4">
+                <hr class="border-blue-900/70 my-4">
 
                 <!-- Jadwal & Daftar Handler -->
-                <div class="flex items-center justify-between mb-3">
-                    <h2 class="text-base font-bold text-blue-700">Jadwal Hari & Nama Handler</h2>
-                    <button type="button" onclick="addDay()"
-                        class="text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-700 px-3 py-1.5 rounded-xl border border-blue-200 transition">
-                        + Tambah Day
-                    </button>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h2 class="text-base font-bold text-sky-400">Jadwal Hari & Nama Handler</h2>
+                        <p class="text-[11px] text-slate-400">Klik <span class="font-semibold text-sky-400">+</span> di baris sesi untuk menambah orang di jam yang sama</p>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="applyDay1ToAllDays()" title="Salin susunan sesi & jam Day 01 ke semua hari"
+                            class="text-xs font-semibold bg-blue-950 hover:bg-blue-900 text-blue-200 px-2.5 py-1.5 rounded-xl border border-blue-800 transition">
+                            📋 Samakan Semua Day
+                        </button>
+                        <button type="button" onclick="addDay()"
+                            class="text-xs font-semibold bg-sky-600/20 hover:bg-sky-600/30 text-sky-300 px-3 py-1.5 rounded-xl border border-sky-500/40 transition">
+                            + Tambah Day
+                        </button>
+                    </div>
                 </div>
 
                 <div id="daysContainer" class="space-y-3"></div>
             </section>
 
             <!-- Kolom Kanan: Live Preview & Salin -->
-            <section class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 lg:sticky lg:top-6">
+            <section class="lg:col-span-5 bg-[#0f1f3d] rounded-2xl shadow-lg border border-blue-900/60 p-4 sm:p-6 lg:sticky lg:top-6">
                 <div class="flex items-center justify-between mb-3">
-                    <h2 class="text-base font-bold text-blue-700">Hasil Format Siap Kirim</h2>
+                    <h2 class="text-base font-bold text-sky-400">Hasil Format Siap Kirim</h2>
                     <button type="button" onclick="copyText()"
-                        class="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs sm:text-sm px-4 py-2 rounded-xl shadow-sm transition active:scale-95">
+                        class="bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs sm:text-sm px-4 py-2 rounded-xl shadow-md transition active:scale-95">
                         📋 Salin Format
                     </button>
                 </div>
 
-                <div id="copyToast" class="hidden mb-3 px-3 py-2 bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold rounded-xl text-center">
+                <div id="copyToast" class="hidden mb-3 px-3 py-2 bg-emerald-950/80 border border-emerald-700/70 text-emerald-300 text-xs font-semibold rounded-xl text-center">
                     ✓ Format berhasil disalin ke clipboard!
                 </div>
 
                 <textarea id="outputPreview" rows="20"
-                    class="w-full p-3.5 text-xs sm:text-sm font-mono-code bg-slate-50 border border-slate-300 rounded-xl leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    class="w-full p-3.5 text-xs sm:text-sm font-mono-code bg-[#09152b] text-blue-100 border border-blue-800/80 rounded-xl leading-relaxed focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
 
                 <p class="text-[11px] text-slate-400 mt-2 text-center">
                     Tips: Klik kolom Preview jika ingin mengedit teks hasil akhir secara manual sebelum disalin.
@@ -172,6 +181,14 @@
     </div>
 
     <script>
+        // Template jam default otomatis apabila Sebar Sesi diisi manual (misal: 3X)
+        const DEFAULT_SESSION_TIMES = {
+            1: ["09.00-22.00"],
+            2: ["09.00-14.00", "15.00-22.00"],
+            3: ["09.00-12.00", "13.00-17.00", "18.00-22.00"],
+            4: ["08.00-11.00", "12.00-15.00", "16.00-19.00", "20.00-23.00"]
+        };
+
         // State utama jadwal hari & sesi
         let daysData = [
             {
@@ -180,6 +197,20 @@
                 ]
             }
         ];
+
+        // Format nomor belakang WA agar otomatis mengambil 4 digit terakhir (misal: 6285167971251 -> 1251)
+        function extractLastFourDigits(rawPhone) {
+            const digitsOnly = (rawPhone || "").replace(/\D/g, "");
+            if (!digitsOnly) return (rawPhone || "").trim();
+            return digitsOnly.length > 4 ? digitsOnly.slice(-4) : digitsOnly;
+        }
+
+        // Bersihkan kotak tempel otomatis
+        function clearQuickInput() {
+            document.getElementById("quickInput").value = "";
+            const statusEl = document.getElementById("quickStatus");
+            if (statusEl) statusEl.classList.add("hidden");
+        }
 
         // Menambah opsi Fee++ ke kolom input
         function appendFee(val) {
@@ -209,16 +240,49 @@
             return `${clean} ${fallbackUnit}`;
         }
 
+        // Deteksi satuan utama (LPM atau LPFP) dari input Jumlah LPM/LPFP saat ini
+        function getActiveUnit() {
+            const totalVal = (document.getElementById("totalLpm")?.value || "").toUpperCase();
+            if (totalVal.includes("LPFP")) return "LPFP";
+            return "LPM";
+        }
+
+        // Ambil angka numerik murni dari teks jumlah
+        function parseNumericAmount(rawValue) {
+            const match = (rawValue || "").toString().match(/(\d+)/);
+            return match ? parseInt(match[1], 10) : 0;
+        }
+
+        // Bagi rata total kuota ke jumlah hari & sesi yang tersedia
+        function calculateDefaultPerSessionAmount(totalRaw, totalDays, totalSessionsPerDay, unit) {
+            const totalNum = parseNumericAmount(totalRaw);
+            if (!totalNum || totalDays <= 0 || totalSessionsPerDay <= 0) return "";
+            const totalSlots = totalDays * totalSessionsPerDay;
+            const perSlot = Math.floor(totalNum / totalSlots);
+            return perSlot > 0 ? `${perSlot} ${unit}` : "";
+        }
+
+        // Normalisasi format jam (misal: "09:00 - 12:00" -> "09.00-12.00")
+        function normalizeTimeRange(rawTime) {
+            if (!rawTime) return "00.00-00.00";
+            return rawTime
+                .replace(/:/g, ".")
+                .replace(/\s*[-–~]\s*/g, "-")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
         // Render daftar hari & sesi ke tampilan form
         function renderDays() {
             const container = document.getElementById("daysContainer");
             if (!container) return;
             container.innerHTML = "";
+            const activeUnit = getActiveUnit();
 
             daysData.forEach((day, dayIndex) => {
                 const dayNum = String(dayIndex + 1).padStart(2, "0");
                 const dayBox = document.createElement("div");
-                dayBox.className = "bg-slate-50 border border-slate-200 rounded-xl p-3";
+                dayBox.className = "bg-[#0a1730] border border-blue-900/80 rounded-xl p-3";
 
                 let sessionsHTML = "";
                 day.sessions.forEach((ses, sesIndex) => {
@@ -226,35 +290,41 @@
                         <div class="grid grid-cols-12 gap-1.5 items-center mb-2">
                             <input type="text" value="${ses.label}" placeholder="S1"
                                 oninput="updateSession(${dayIndex}, ${sesIndex}, 'label', this.value)"
-                                class="col-span-2 px-2 py-1.5 text-xs font-bold text-center border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                class="col-span-2 px-1.5 py-1.5 text-xs font-bold text-center border border-blue-800/80 rounded-lg bg-[#112447] text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500">
                             <input type="text" value="${ses.name}" placeholder="Nama Handler"
                                 oninput="updateSession(${dayIndex}, ${sesIndex}, 'name', this.value)"
-                                class="col-span-4 px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
-                            <input type="text" value="${ses.lpm}" placeholder="200 LPM"
+                                class="col-span-3 sm:col-span-4 px-2 py-1.5 text-xs border border-blue-800/80 rounded-lg bg-[#112447] text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            <input type="text" value="${ses.lpm}" placeholder="200 ${activeUnit}"
                                 oninput="updateSession(${dayIndex}, ${sesIndex}, 'lpm', this.value)"
-                                class="col-span-3 px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
-                            <input type="text" value="${ses.time}" placeholder="09.00-22.00"
+                                class="col-span-3 sm:col-span-2 px-2 py-1.5 text-xs border border-blue-800/80 rounded-lg bg-[#112447] text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            <input type="text" value="${ses.time}" placeholder="09.00-12.00"
                                 oninput="updateSession(${dayIndex}, ${sesIndex}, 'time', this.value)"
-                                class="col-span-2 px-2 py-1.5 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
-                            <button type="button" onclick="removeSession(${dayIndex}, ${sesIndex})"
-                                class="col-span-1 py-1.5 text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition">
-                                ✕
-                            </button>
+                                class="col-span-2 px-1.5 py-1.5 text-xs border border-blue-800/80 rounded-lg bg-[#112447] text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            <div class="col-span-2 flex items-center justify-end gap-1">
+                                <button type="button" onclick="duplicateSessionSlot(${dayIndex}, ${sesIndex})" title="Tambah orang lagi di sesi & jam ini"
+                                    class="w-full py-1.5 text-xs font-bold text-sky-300 bg-sky-900/50 hover:bg-sky-800/70 border border-sky-700/60 rounded-lg transition">
+                                    +
+                                </button>
+                                <button type="button" onclick="removeSession(${dayIndex}, ${sesIndex})" title="Hapus baris sesi ini"
+                                    class="w-full py-1.5 text-xs font-bold text-rose-400 bg-rose-950/60 hover:bg-rose-900/70 border border-rose-800/50 rounded-lg transition">
+                                    ✕
+                                </button>
+                            </div>
                         </div>
                     `;
                 });
 
                 dayBox.innerHTML = `
                     <div class="flex items-center justify-between mb-2.5">
-                        <span class="text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-1 rounded-lg">[DAY ${dayNum}]</span>
+                        <span class="text-xs font-bold text-sky-300 bg-blue-900/60 border border-blue-700/50 px-2.5 py-1 rounded-lg">[DAY ${dayNum}]</span>
                         <div class="flex items-center gap-1.5">
                             <button type="button" onclick="addSession(${dayIndex})"
-                                class="text-[11px] font-semibold bg-white hover:bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg border border-slate-300 transition">
-                                + Sesi
+                                class="text-[11px] font-semibold bg-blue-950 hover:bg-blue-900 text-blue-200 px-2.5 py-1 rounded-lg border border-blue-800 transition">
+                                + Sesi Baru
                             </button>
                             ${daysData.length > 1 ? `
                                 <button type="button" onclick="removeDay(${dayIndex})"
-                                    class="text-[11px] font-semibold bg-red-50 hover:bg-red-100 text-red-600 px-2.5 py-1 rounded-lg transition">
+                                    class="text-[11px] font-semibold bg-rose-950/60 hover:bg-rose-900/70 text-rose-400 px-2.5 py-1 rounded-lg border border-rose-800/50 transition">
                                     Hapus Day
                                 </button>
                             ` : ""}
@@ -278,21 +348,55 @@
             renderDays();
         }
 
+        // Salin struktur sesi, nama, dan jam dari Day 01 ke semua hari lainnya
+        function applyDay1ToAllDays() {
+            if (daysData.length <= 1) return;
+            const template = daysData[0].sessions;
+            for (let i = 1; i < daysData.length; i++) {
+                daysData[i].sessions = template.map(s => ({ ...s }));
+            }
+            renderDays();
+        }
+
         // Hapus hari tertentu
         function removeDay(dayIndex) {
             daysData.splice(dayIndex, 1);
             renderDays();
         }
 
-        // Tambah baris sesi di dalam suatu hari
+        // Tambah baris sesi baru di dalam suatu hari (otomatis lanjut nomor sesi & saran jam)
         function addSession(dayIndex) {
-            const nextNum = daysData[dayIndex].sessions.length + 1;
+            const currentSessions = daysData[dayIndex].sessions;
+            // Cari angka sesi terbesar yang sudah ada
+            let maxSesiNum = 0;
+            currentSessions.forEach(s => {
+                const m = s.label.match(/S(\d+)/i);
+                if (m) maxSesiNum = Math.max(maxSesiNum, parseInt(m[1], 10));
+            });
+            const nextNum = maxSesiNum + 1;
+            const suggestedTime = DEFAULT_SESSION_TIMES[nextNum]
+                ? DEFAULT_SESSION_TIMES[nextNum][nextNum - 1]
+                : "00.00-00.00";
+
             daysData[dayIndex].sessions.push({
                 label: `S${nextNum}`,
                 name: "",
                 lpm: "",
-                time: "00.00-00.00"
+                time: suggestedTime
             });
+            renderDays();
+        }
+
+        // Duplikat baris sesi tepat di bawahnya (label sesi & jam sama, nama kosong siap diisi)
+        function duplicateSessionSlot(dayIndex, sesIndex) {
+            const target = daysData[dayIndex].sessions[sesIndex];
+            const newSlot = {
+                label: target.label,
+                name: "",
+                lpm: target.lpm,
+                time: target.time
+            };
+            daysData[dayIndex].sessions.splice(sesIndex + 1, 0, newSlot);
             renderDays();
         }
 
@@ -339,6 +443,55 @@
             }
         }
 
+        // Otomatis membuat S1..Sn beserta jam bawaan saat user mengetik Sebar Sesi (misal: 3X atau 3 SESI)
+        function syncSessionsFromSebarSesi() {
+            const raw = document.getElementById("sebarSesi").value;
+            const match = raw.match(/(\d+)/);
+            if (match) {
+                let targetSessions = parseInt(match[1], 10);
+                if (targetSessions < 1) targetSessions = 1;
+                if (targetSessions > 10) targetSessions = 10;
+
+                const presetTimes = DEFAULT_SESSION_TIMES[targetSessions] || [];
+
+                daysData.forEach(day => {
+                    // Pertahankan data nama/lpm yang sudah diketik user jika cocok labelnya
+                    const existingMap = {};
+                    day.sessions.forEach(s => {
+                        const key = s.label.toUpperCase();
+                        if (!existingMap[key]) existingMap[key] = [];
+                        existingMap[key].push(s);
+                    });
+
+                    const rebuilt = [];
+                    for (let i = 1; i <= targetSessions; i++) {
+                        const lbl = `S${i}`;
+                        const defaultTime = presetTimes[i - 1] || "00.00-00.00";
+                        if (existingMap[lbl] && existingMap[lbl].length > 0) {
+                            existingMap[lbl].forEach(item => {
+                                rebuilt.push({
+                                    ...item,
+                                    time: (!item.time || item.time === "00.00-00.00") ? defaultTime : item.time
+                                });
+                            });
+                        } else {
+                            rebuilt.push({
+                                label: lbl,
+                                name: "",
+                                lpm: "",
+                                time: defaultTime
+                            });
+                        }
+                    }
+                    day.sessions = rebuilt;
+                });
+
+                renderDays();
+            } else {
+                generateFormat();
+            }
+        }
+
         // Parsing otomatis dari kotak Tempel Format Order / Daftar Nama Handler
         function applyQuickInput() {
             const rawText = document.getElementById("quickInput").value;
@@ -347,72 +500,103 @@
             const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
             let defaultUnit = /LPFP/i.test(rawText) && !/LPM/i.test(rawText) ? "LPFP" : "LPM";
 
-            // 1. Deteksi Jumlah & Nama Job
-            const headerBracketMatch = rawText.match(/\*?\[([^\]]+?)\s*-\s*(\d+\s*(?:LPM|LPFP)?)\]\*?/i);
+            // 1. Deteksi Jumlah & Nama Job (mendukung berbagai variasi format order buyer)
+            const headerBracketMatch = rawText.match(/\*?\[([^\]]+?)\s*-\s*([\d.,]+\s*(?:LPM|LPFP)?)\]\*?/i);
             if (headerBracketMatch) {
+                if (/LPFP/i.test(headerBracketMatch[2])) defaultUnit = "LPFP";
+                else if (/LPM/i.test(headerBracketMatch[2])) defaultUnit = "LPM";
                 document.getElementById("jobName").value = headerBracketMatch[1].trim().toUpperCase();
-                document.getElementById("totalLpm").value = formatAmountWithUnit(headerBracketMatch[2], defaultUnit);
+                document.getElementById("totalLpm").value = formatAmountWithUnit(headerBracketMatch[2].replace(/[.,]/g, ""), defaultUnit);
             } else {
-                const mesenMatch = rawText.match(/!mesen\.?\s*(\d+)\s*[^\w\n]*\s*(lpm|lpfp)/i);
+                // Mendukung "!mesen 1000 lpm", "!mesen. 1.000 lpfp", "order: 500 lpm", atau angka + LPM/LPFP di mana saja
+                const mesenMatch = rawText.match(/!mesen[^\d\n]*([\d.,]+)[^\w\n]*(lpm|lpfp)/i);
                 if (mesenMatch) {
                     defaultUnit = mesenMatch[2].toUpperCase();
-                    document.getElementById("totalLpm").value = `${mesenMatch[1]} ${defaultUnit}`;
+                    const cleanNum = mesenMatch[1].replace(/[.,]/g, "");
+                    document.getElementById("totalLpm").value = `${cleanNum} ${defaultUnit}`;
+                } else {
+                    const genericAmountMatch = rawText.match(/(?:jumlah|total|order|kuota|sebar|pesanan)\s*[:›=~-]*\s*([\d.,]+)\s*(lpm|lpfp)/i)
+                        || rawText.match(/\b([\d.,]+)\s*(lpm|lpfp)\b/i);
+                    if (genericAmountMatch) {
+                        defaultUnit = genericAmountMatch[2].toUpperCase();
+                        const cleanNum = genericAmountMatch[1].replace(/[.,]/g, "");
+                        document.getElementById("totalLpm").value = `${cleanNum} ${defaultUnit}`;
+                    }
                 }
             }
 
-            // 2. Deteksi field detail format order
+            // 2. Deteksi field detail format order (membersihkan simbol dekoratif di awal & tengah baris)
             lines.forEach(line => {
-                const cleanLine = line.replace(/^[\.\sᚖ⃘›>*-]+/, "").trim();
+                // Hapus karakter dekoratif di awal baris seperti titik, simbol rune, panah, bintang, atau emoji
+                const cleanLine = line.replace(/^[^\w!]+/u, "").trim();
 
-                if (/^nama\s*list\s*:/i.test(cleanLine)) {
-                    document.getElementById("jobName").value = cleanLine.split(":")[1].trim().toUpperCase();
-                } else if (/^nomor\s*(wa|belakang)\s*[:›]/i.test(cleanLine)) {
-                    const val = cleanLine.split(/[:›]/)[1].trim();
-                    document.getElementById("nomorBelakang").value = val;
-                } else if (/^sebar\s*hari\s*[:›]/i.test(cleanLine)) {
-                    const val = cleanLine.split(/[:›]/)[1].trim().toUpperCase();
+                if (/^(?:nama\s*list|nama\s*job|list)\s*[:›=~-]/i.test(cleanLine)) {
+                    const val = cleanLine.split(/[:›=~-]/)[1].trim().toUpperCase();
+                    if (val) document.getElementById("jobName").value = val;
+                } else if (/^(?:jumlah|total|order|kuota)\s*(?:lpm|lpfp)?\s*[:›=~-]/i.test(cleanLine)) {
+                    const val = cleanLine.split(/[:›=~-]/)[1].trim().toUpperCase();
+                    if (val.includes("LPFP")) defaultUnit = "LPFP";
+                    else if (val.includes("LPM")) defaultUnit = "LPM";
+                    const numOnly = val.replace(/[.,]/g, "");
+                    if (numOnly) document.getElementById("totalLpm").value = formatAmountWithUnit(numOnly, defaultUnit);
+                } else if (/^nomor\s*(?:wa|belakang)\s*[:›=~-]/i.test(cleanLine)) {
+                    const val = cleanLine.split(/[:›=~-]/)[1].trim();
+                    document.getElementById("nomorBelakang").value = extractLastFourDigits(val);
+                } else if (/^sebar\s*hari\s*[:›=~-]/i.test(cleanLine)) {
+                    const val = cleanLine.split(/[:›=~-]/)[1].trim().toUpperCase();
                     document.getElementById("sebarHari").value = val;
-                } else if (/^sebar\s*sesi\s*[:›]/i.test(cleanLine)) {
-                    const val = cleanLine.split(/[:›]/)[1].trim().toUpperCase();
+                } else if (/^sebar\s*sesi\s*[:›=~-]/i.test(cleanLine)) {
+                    const val = cleanLine.split(/[:›=~-]/)[1].trim().toUpperCase();
                     document.getElementById("sebarSesi").value = val;
-                } else if (/^(jenis\s*ss|tipe\s*ss|screenshot)\s*[:›]/i.test(cleanLine)) {
-                    const val = cleanLine.split(/[:›]/)[1].trim().toUpperCase();
+                } else if (/^(?:jenis\s*ss|tipe\s*ss|screenshot)\s*[:›=~-]/i.test(cleanLine)) {
+                    const val = cleanLine.split(/[:›=~-]/)[1].trim().toUpperCase();
                     const ssSelect = document.getElementById("screenshot");
                     if (val.includes("PANJANG") || val.includes("LONG")) ssSelect.value = "PANJANG";
                     else if (val.includes("PENDEK") || val.includes("SHORT")) ssSelect.value = "PENDEK";
-                    else if (val.includes("RECORD")) ssSelect.value = "RECORD";
+                    else if (val.includes("RECORD")) ssSelect.value = "RECORD (100P)";
                     else if (val.includes("NO") || val.includes("TANPA")) ssSelect.value = "TANPA SS";
-                } else if (/^(tipe\s*waktu|inrush)\s*[:›]/i.test(cleanLine)) {
-                    const val = cleanLine.split(/[:›]/)[1].trim().toUpperCase();
+                } else if (/^(?:tipe\s*waktu|inrush)\s*[:›=~-]/i.test(cleanLine)) {
+                    const val = cleanLine.split(/[:›=~-]/)[1].trim().toUpperCase();
                     const inrushSelect = document.getElementById("inrush");
                     if (val.includes("INRUSH") || val.includes("YA") || val.includes("YES")) inrushSelect.value = "YA";
                     else inrushSelect.value = "TIDAK";
-                } else if (/^(fee\s*tambahan|fee\+\+)\s*[:›]/i.test(cleanLine)) {
-                    const val = cleanLine.split(/[:›]/)[1].trim().toUpperCase();
-                    document.getElementById("feePlus").value = val;
-                } else if (/^(tanggal|date)\s*[:›]/i.test(cleanLine)) {
-                    const val = cleanLine.split(/[:›]/)[1].trim().toUpperCase();
+                } else if (/^(?:fee\s*tambahan|fee\+\+)\s*[:›=~-]/i.test(cleanLine)) {
+                    const val = cleanLine.split(/[:›=~-]/)[1].trim().toUpperCase();
+                    document.getElementById("feePlus").value = val || "NO";
+                } else if (/^(?:tanggal|date)\s*[:›=~-]/i.test(cleanLine)) {
+                    const val = cleanLine.split(/[:›=~-]/)[1].trim().toUpperCase();
                     document.getElementById("jobDate").value = val;
-                } else if (/^(waktu\s*mulai|mulai)\s*[:›]/i.test(cleanLine)) {
-                    const val = cleanLine.split(/[:›]/)[1].trim().toUpperCase();
+                } else if (/^(?:waktu\s*mulai|mulai)\s*[:›=~-]/i.test(cleanLine)) {
+                    const val = cleanLine.split(/[:›=~-]/)[1].trim().toUpperCase();
                     document.getElementById("mulai").value = val;
                 }
             });
 
-            // 3. Parsing blok [DAY 01] .. [DAY 07] dan daftar sesi/handler
+            // 3. Ekstrak semua daftar jam sesi & jumlah per sesi jika dicantumkan di teks order
+            // Mendukung pola seperti: "sesi 1 › 09.00 - 12.00 WIB", "Sesi 1: 09.00-12.00 (200 LPM)", "S1 › 13:00 - 17:00 - 300 LPFP", dll.
+            let sessionTimesMap = {};
+            let sessionAmountsMap = {};
+            lines.forEach(line => {
+                const timeMatch = line.match(/(?:sesi|s)\s*(\d+)\s*(?:[:›=\-–(]|\s|[^\d\n]{1,6})\s*(\d{1,2}[.:]\d{2}\s*[-–~]\s*\d{1,2}[.:]\d{2})/i);
+                if (timeMatch) {
+                    const sNum = parseInt(timeMatch[1], 10);
+                    sessionTimesMap[`S${sNum}`] = normalizeTimeRange(timeMatch[2]);
+                }
+
+                const sesiAmtMatch = line.match(/(?:sesi|s)\s*(\d+)\b[^\n]*?\b([\d.,]+)\s*(lpm|lpfp)\b/i);
+                if (sesiAmtMatch) {
+                    const sNum = parseInt(sesiAmtMatch[1], 10);
+                    const unitFound = sesiAmtMatch[3].toUpperCase();
+                    const cleanAmt = sesiAmtMatch[2].replace(/[.,]/g, "");
+                    sessionAmountsMap[`S${sNum}`] = `${cleanAmt} ${unitFound}`;
+                }
+            });
+
+            // 4. Parsing blok [DAY 01] .. [DAY 07] dan daftar sesi/handler
             const dayBlockRegex = /\[DAY\s*(\d+)\]/i;
             let hasExplicitDays = dayBlockRegex.test(rawText);
             let parsedDaysMap = {};
             let currentDayNum = 1;
-            let sessionTimesMap = {};
-
-            // Ambil referensi jam dari format "> sesi 1 › 09.00 - 12.00"
-            lines.forEach(line => {
-                const timeOnlyMatch = line.match(/^>?\s*sesi\s*(\d+)\s*[›:>]\s*([\d.:]+\s*-\s*[\d.:]+.*)$/i);
-                if (timeOnlyMatch) {
-                    sessionTimesMap[`S${timeOnlyMatch[1]}`] = timeOnlyMatch[2].trim();
-                }
-            });
 
             lines.forEach(line => {
                 const dayMatch = line.match(dayBlockRegex);
@@ -422,14 +606,16 @@
                     return;
                 }
 
-                // Pola A: "> S1: NADA - 500 LPM - 09.00-22.00✅" atau "S1: AROON - 300"
+                // Pola A: "> S1: NADA - 500 LPM - 09.00-22.00" atau "S1: AROON - 300"
                 const fullSessionMatch = line.match(/^>?\s*(S\d+)\s*:\s*([^-–\n]+?)\s*[-–]\s*(\d+\s*(?:LPM|LPFP)?)(?:\s*[-–]\s*(.+))?$/i);
                 if (fullSessionMatch) {
                     if (!parsedDaysMap[currentDayNum]) parsedDaysMap[currentDayNum] = [];
                     const lbl = fullSessionMatch[1].toUpperCase();
                     const hName = fullSessionMatch[2].trim().toUpperCase();
                     const hAmt = formatAmountWithUnit(fullSessionMatch[3], defaultUnit);
-                    const hTime = (fullSessionMatch[4] || sessionTimesMap[lbl] || "00.00-00.00").trim();
+                    const hTime = fullSessionMatch[4]
+                        ? normalizeTimeRange(fullSessionMatch[4])
+                        : (sessionTimesMap[lbl] || "00.00-00.00");
                     parsedDaysMap[currentDayNum].push({ label: lbl, name: hName, lpm: hAmt, time: hTime });
                     return;
                 }
@@ -455,45 +641,119 @@
                             if (!parsedDaysMap[currentDayNum]) parsedDaysMap[currentDayNum] = [];
                             const hName = simpleMatch[1].trim().toUpperCase();
                             const hAmt = formatAmountWithUnit(simpleMatch[2], defaultUnit);
-                            parsedDaysMap[currentDayNum].push({ label: "S1", name: hName, lpm: hAmt, time: "00.00-00.00" });
+                            const defaultTime = sessionTimesMap["S1"] || "00.00-00.00";
+                            parsedDaysMap[currentDayNum].push({ label: "S1", name: hName, lpm: hAmt, time: defaultTime });
                         }
                     });
                 }
             });
 
+            // Hitung target jumlah hari dari teks / kolom Sebar Hari
+            const sebarHariVal = document.getElementById("sebarHari").value;
+            const sebarHariMatch = sebarHariVal.match(/(\d+)/);
             const dayKeys = Object.keys(parsedDaysMap).map(Number).sort((a, b) => a - b);
 
+            let targetDayCount = hasExplicitDays
+                ? Math.max(...dayKeys)
+                : (sebarHariMatch ? Math.min(7, Math.max(1, parseInt(sebarHariMatch[1], 10))) : 1);
+
+            if (hasExplicitDays && targetDayCount > 1) {
+                document.getElementById("sebarHari").value = `${targetDayCount} HARI`;
+            }
+
+            // Kasus 1: Teks sudah memiliki daftar nama handler & sesi
             if (dayKeys.length > 0) {
-                const sebarHariVal = document.getElementById("sebarHari").value;
-                const sebarHariMatch = sebarHariVal.match(/(\d+)/);
-                let targetDayCount = hasExplicitDays
-                    ? Math.max(...dayKeys)
-                    : (sebarHariMatch ? Math.min(7, Math.max(1, parseInt(sebarHariMatch[1], 10))) : 1);
-
-                if (hasExplicitDays && targetDayCount > 1) {
-                    document.getElementById("sebarHari").value = `${targetDayCount} HARI`;
-                }
-
                 const newDays = [];
                 for (let d = 1; d <= targetDayCount; d++) {
                     const sourceList = parsedDaysMap[d] || parsedDaysMap[1];
                     newDays.push({
-                        sessions: sourceList.map(item => ({ ...item }))
+                        sessions: sourceList.map(item => ({
+                            ...item,
+                            lpm: formatAmountWithUnit(item.lpm, defaultUnit)
+                        }))
                     });
                 }
                 daysData = newDays;
-            } else {
+            } 
+            // Kasus 2: Format order buyer belum ada nama handler, tapi mencantumkan jam sesi (misal Sesi 1: 09.00-12.00, Sesi 2: 13.00-17.00, Sesi 3: 18.00-22.00)
+            else if (Object.keys(sessionTimesMap).length > 0) {
+                const sortedSessionKeys = Object.keys(sessionTimesMap).sort((a, b) => {
+                    return parseInt(a.replace(/\D/g, ""), 10) - parseInt(b.replace(/\D/g, ""), 10);
+                });
+
+                if (!document.getElementById("sebarSesi").value.trim()) {
+                    document.getElementById("sebarSesi").value = `${sortedSessionKeys.length}X`;
+                }
+
+                const totalOrderVal = document.getElementById("totalLpm").value;
+                const autoSplitAmount = calculateDefaultPerSessionAmount(
+                    totalOrderVal,
+                    targetDayCount,
+                    sortedSessionKeys.length,
+                    defaultUnit
+                );
+
+                const templateSlots = sortedSessionKeys.map(lbl => ({
+                    label: lbl,
+                    name: "",
+                    lpm: sessionAmountsMap[lbl] || autoSplitAmount,
+                    time: sessionTimesMap[lbl]
+                }));
+
+                const newDays = [];
+                for (let d = 1; d <= targetDayCount; d++) {
+                    newDays.push({
+                        sessions: templateSlots.map(s => ({ ...s }))
+                    });
+                }
+                daysData = newDays;
+            } 
+            // Kasus 3: Tidak ada jam sesi tertulis di teks, tapi ada angka Sebar Sesi (misal 3X)
+            else {
                 syncDaysFromSebarHari();
-                return;
+                if (document.getElementById("sebarSesi").value.trim()) {
+                    syncSessionsFromSebarSesi();
+                }
+                const totalOrderVal = document.getElementById("totalLpm").value;
+                const sessionsCount = daysData[0]?.sessions.length || 1;
+                const autoSplitAmount = calculateDefaultPerSessionAmount(
+                    totalOrderVal,
+                    daysData.length,
+                    sessionsCount,
+                    defaultUnit
+                );
+                if (autoSplitAmount) {
+                    daysData.forEach(day => {
+                        day.sessions.forEach(s => {
+                            if (!s.lpm.trim()) s.lpm = autoSplitAmount;
+                        });
+                    });
+                }
             }
 
             const statusEl = document.getElementById("quickStatus");
             if (statusEl) {
-                statusEl.textContent = "✓ Detail format & jadwal handler berhasil dimasukkan!";
+                statusEl.textContent = `✓ Format (${defaultUnit}), sesi, jam & jumlah otomatis terisi! Tinggal isi nama handler.`;
                 statusEl.classList.remove("hidden");
             }
 
             renderDays();
+        }
+
+        // Format nilai Fee++ untuk hasil akhir (menambahkan nominal 50 untuk FOTO dan 100 untuk VIDEO)
+        function formatFeePlusOutput(rawFee) {
+            const clean = (rawFee || "").trim();
+            if (!clean || clean.toUpperCase() === "NO") return clean;
+
+            return clean
+                .split("/")
+                .map(part => {
+                    const trimmed = part.trim();
+                    if (/^FOTO$/i.test(trimmed)) return "FOTO 50";
+                    if (/^VIDEO$/i.test(trimmed)) return "VIDEO 100";
+                    return trimmed;
+                })
+                .join("/");
         }
 
         // Generate format akhir di panel Preview sebelah kanan
@@ -501,17 +761,18 @@
             const outputEl = document.getElementById("outputPreview");
             if (!outputEl) return;
 
+            const activeUnit = getActiveUnit();
             const jobName = document.getElementById("jobName").value.trim() || "JOB NAME";
             const rawTotal = document.getElementById("totalLpm").value.trim();
-            const totalFormatted = rawTotal ? formatAmountWithUnit(rawTotal, "LPM") : "00 LPM/LPFP";
+            const totalFormatted = rawTotal ? formatAmountWithUnit(rawTotal, activeUnit) : "00 LPM/LPFP";
 
             const sebarHari = document.getElementById("sebarHari").value.trim();
             const sebarSesi = document.getElementById("sebarSesi").value.trim();
             const screenshot = document.getElementById("screenshot").value;
             const inrush = document.getElementById("inrush").value;
-            const feePlus = document.getElementById("feePlus").value.trim();
+            const feePlus = formatFeePlusOutput(document.getElementById("feePlus").value);
             const jobDate = document.getElementById("jobDate").value.trim();
-            const nomorBelakang = document.getElementById("nomorBelakang").value.trim();
+            const nomorBelakang = extractLastFourDigits(document.getElementById("nomorBelakang").value);
             const mulai = document.getElementById("mulai").value.trim();
 
             let text = `*[${jobName} - ${totalFormatted}]*\n`;
@@ -531,8 +792,8 @@
                     const labelVal = ses.label.trim() || `S${sesIndex + 1}`;
                     const nameVal = ses.name.trim() || "NAME";
                     const lpmVal = ses.lpm.trim()
-                        ? formatAmountWithUnit(ses.lpm, "LPM")
-                        : ".. LPM/LPFP";
+                        ? formatAmountWithUnit(ses.lpm, activeUnit)
+                        : `.. ${activeUnit}`;
                     const timeVal = ses.time.trim() || "00.00-00.00";
                     text += `> ${labelVal}: ${nameVal} - ${lpmVal} - ${timeVal}\n`;
                 });
